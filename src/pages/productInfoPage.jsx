@@ -104,8 +104,8 @@ const ProductPage = () => {
                                 onIncrease={() => changeQuantity(1)}
                                 onDecrease={() => changeQuantity(-1)}
                             />
-                            <button className="product-add-button" type="button" onClick={addToCart}>
-                                Add to cart
+                            <button className="cart-button" type="button" onClick={addToCart}>
+                                Add to Cart
                             </button>
                         </div>
                         <p className="cart-feedback" role={cartError ? 'alert' : 'status'}>

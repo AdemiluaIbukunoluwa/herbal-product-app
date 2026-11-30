@@ -3,9 +3,9 @@ import './App.css'
 import Navigation from './components/nav'
 import { Routes, Route } from 'react-router-dom'
 import Home from './pages/Home'
-import ProductBuilder from './pages/ProductBuilder'
 import CartPage from './pages/CartPage'
 import ProductPage from './pages/productInfoPage'
+import ProductBuilder from './pages/ProductBuilder'
 
 function App() {
 

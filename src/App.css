@@ -47,7 +47,6 @@
 }
 
 .site-nav a {
-  color: ;
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
@@ -80,7 +79,7 @@
 }
 
 .eyebrow {
-  margin: 0 0 1rem;
+  /* margin: 0 0 1rem; */
   color: #b66b36;
   font-size: 0.76rem;
   font-weight: 700;
@@ -351,6 +350,10 @@
   object-fit: cover;
 }
 
+#price{
+  background-color: #c26c35;
+}
+
 .product-page-info h1 {
   margin: 0;
   color: #294432;
@@ -425,20 +428,15 @@
 }
 
 .product-add-button {
-  flex: 1 1 10rem;
-  min-height: 3rem;
-  padding: 0.8rem 1.5rem;
   color: #fffdf6;
-  background: #385b3d;
-  border: 0;
-  border-radius: 999px;
-  cursor: pointer;
-  font: inherit;
+  background: #c26c35;
   font-weight: 700;
 }
 
 .product-add-button:hover {
-  background: #c26c35;
+  color: #b66b36;
+  background: #ffffff;
+  border: 2px solid #b66b36;
 }
 
 .cart-feedback {
@@ -455,6 +453,92 @@
 
 .cart-note,
 .product-page-status {
+  color: #65705e;
+  font-size: 0.9rem;
+}
+
+/* product builder page */
+
+.product-type-select {
+  background-color: #f0efe2;
+  color: #273f2e;
+  border-color: #c26c35;
+
+  /* remove default arrow */
+  appearance: none;
+
+  /* cute custom arrow */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23c26c35' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 1.25rem center;
+  background-size: 1rem;
+
+  padding-right: 3.5rem;
+
+  box-shadow: 0 4px 12px rgba(39, 63, 46, 0.08);
+}
+
+.product-type-select:hover {
+  background-color: #faf8f0;
+  border-color: #385b3d;
+  transform: translateY(-1px);
+}
+
+.product-type-select:focus {
+  border-color: #385b3d;
+  box-shadow:
+    0 0 0 4px rgba(194, 108, 53, 0.2),
+    0 6px 18px rgba(39, 63, 46, 0.12);
+}
+
+.ingredients {
+  margin: 1rem auto;
+  display: flex;
+  flex-wrap: wrap;
+  width: 80%;
+  justify-content: center;
+  font-size: 1.2rem bold;
+}
+
+.ingredient {
+  display: inline-block;
+  background-color: #f0efe2;
+  width: 200px;
+  padding: 10px 20px;
+  /* color: #273f2e; */
+  border-radius: 40px;
+  border: 2px solid #c26c35;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin: 15px 1rem;
+  font-family: "Momo Signature", cursive;
+  font-size: 1 rem;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.info-button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  font-size: 1rem;
+}
+
+.ingredient:hover, .ingredient.selected {
+  background-color: #ffffff;
+  box-shadow: 0 15px 15px rgba(39, 63, 46, 0.08);
+}
+
+.ingredient:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  background-color: #f0efe2;
+}
+
+.step-hint {
+  margin: 0.5rem 0 0;
   color: #65705e;
   font-size: 0.9rem;
 }
