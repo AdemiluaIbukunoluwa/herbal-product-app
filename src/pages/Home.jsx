@@ -2,8 +2,8 @@ import ProductList from '../components/productList';
 import LandingPage from './LandingPage';
 import AboutSection from '../components/aboutSection';
 import ContactSection from '../components/contactSection';
-const Home = () => {
 
+const Home = () => {
     return (
         <main>
             <LandingPage />
