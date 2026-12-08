@@ -2,6 +2,7 @@ import QuantityWidget from '../components/quantityWidget';
 import { addToCart } from '../api/cart';
 import ProductImage from '../components/ProductImage';
 import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { getProducts } from '../api/products';
 
@@ -13,8 +14,6 @@ const ProductPage = () => {
     const linkedProduct = state?.product?.name === name ? state.product : null;
     const [lookup, setLookup] = useState(null);
     const [quantity, setQuantity] = useState(1);
-    const [message, setMessage] = useState('');
-    const [cartError, setCartError] = useState('');
     const result = lookup?.name === name ? lookup : null;
     const product = linkedProduct || result?.product;
 
@@ -44,15 +43,13 @@ const ProductPage = () => {
             quantity: quantity
         }
         addToCart(reqBody)
-            .then(() => setMessage('Item added to cart successfully.'))
-            .catch((error) =>{ console.error('Error adding to cart:', error); setCartError('Failed to add item to cart.'); });
+            .then(() => toast.success('Item added to cart successfully.'))
+            .catch((error) => { console.error('Error adding to cart:', error); toast.error('Failed to add item to cart.'); });
 
     };
 
     const updateQuantity = (change) => {
         setQuantity((current) => Math.max(1, current + change));
-        setMessage('');
-        setCartError('');
     };
 
     if (!product) {
@@ -113,9 +110,6 @@ const ProductPage = () => {
                                 Add to Cart
                             </button>
                         </div>
-                        <p className="cart-feedback" role={cartError ? 'alert' : 'status'}>
-                            {cartError || message}
-                        </p>
                     </div>
                 </section>
             </div>

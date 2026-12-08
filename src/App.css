@@ -315,15 +315,37 @@
 
 .cart-item {
   display: flex;
-  align-items: center;
+  /* align-items: center; */
   gap: clamp(1rem, 3vw, 1.75rem);
   width: 70%;
-  margin: 0 auto;
+  margin: 12px auto;
   padding: 1rem;
-  background: #fffefa;
   border: 1px solid #e9e6d9;
   border-radius: 1.1rem;
-  box-shadow: 0 0.5rem 1.5rem rgb(44 62 39 / 4%);
+  background-color: white;
+  align-items: center;
+}
+
+.cart-item-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  padding: 2px 12px;
+  color: #fffdf6;
+  background: rgb(218, 55, 55);
+  border: 0;
+  border-radius: 10%;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  height: 40px;
+  transition: background 160ms ease;
+}
+
+.cart-item-delete:hover {
+  background: #385b3d;
 }
 
 @media (max-width: 768px) {

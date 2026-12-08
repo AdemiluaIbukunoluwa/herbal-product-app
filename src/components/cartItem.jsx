@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { toast } from 'react-toastify';
 import ProductImage from './ProductImage';
 import QuantityWidget from './quantityWidget';
-import { updateCartItem } from '../api/cart';
+import { removeFromCart, updateCartItem } from '../api/cart';
+import Popup from './Popup';
 
-const CartItem = ({ cartItemid, name, image, price, quantity: initialQuantity }) => {
+const CartItem = ({ cartItemid, name, image, price, quantity: initialQuantity, onRemoved }) => {
     const [quantity, setQuantity] = useState(initialQuantity);
 
     const updateQuantity = (change) => {
@@ -12,7 +14,16 @@ const CartItem = ({ cartItemid, name, image, price, quantity: initialQuantity })
         if (next === previous) return;
 
         setQuantity(next);
-        updateCartItem(cartItemid, next).catch(() => setQuantity(previous));
+        updateCartItem(cartItemid, next).catch(() => {
+            setQuantity(previous);
+            toast.error('Failed to update quantity.');
+        });
+    };
+
+    const [showPopup, setShowPopup] = useState(false);
+
+    const cartDeleteHandler = () => {
+        setShowPopup(true);
     };
     return (
         <div className="cart-item">
@@ -30,6 +41,22 @@ const CartItem = ({ cartItemid, name, image, price, quantity: initialQuantity })
                     />
                 </div>
             </div>
+            <button className="cart-item-delete" onClick={cartDeleteHandler}>Delete</button>
+            {showPopup && (
+                <Popup
+                    message="Are you sure you want to remove this item from the cart?"
+                    onConfirm={() => {
+                        removeFromCart(cartItemid)
+                            .then(() => {
+                                toast.success('Item removed from cart.');
+                                onRemoved?.();
+                            })
+                            .catch(() => toast.error('Failed to remove item from cart.'));
+                        setShowPopup(false);
+                    }}
+                    onCancel={() => setShowPopup(false)}
+                />
+            )}
         </div>
     );
 };

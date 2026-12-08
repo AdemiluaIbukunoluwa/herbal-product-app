@@ -20,4 +20,6 @@ export const addToCartItem = (itemId, quantity) => axiosInstance.post(`${BASE}/a
     quantity
 });
 
-export const removeFromCart = (itemId) => axiosInstance.delete(`${BASE}/${itemId}`);
+export const removeFromCart = (itemId) => axiosInstance.post(`${BASE}/removefromcart`, {
+    cartItemId: itemId
+});

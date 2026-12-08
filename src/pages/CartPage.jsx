@@ -12,16 +12,17 @@ const CartPage = () => {
         <div>
             <h1 className='text-center text-4xl my-6'>Cart Page</h1>
             <ul>
-                {cart.map(({_id, item, quantity}) => (
-                    <li key={_id}>
-                        <CartItem cartItemid={_id} name={item.name} image={item.image} price={item.price} quantity={quantity} />
-                        {/* <button onClick={() => {
-                            removeFromCart(item.id).then(() => {
-                                setCart(prev => prev.filter(i => i.id !== item.id));
-                            });
-                        }}>Remove</button> */}
-                    </li>
-                ))}
+                {cart.map(({_id, item, quantity}) => 
+                    <CartItem
+                        key={_id}
+                        cartItemid={_id}
+                        name={item.name}
+                        image={item.image}
+                        price={item.price}
+                        quantity={quantity}
+                        onRemoved={() => setCart(prev => prev.filter(line => line._id !== _id))}
+                    />
+                )}
             </ul>
             <button className='bg-[#c26c35] text-white text-xl px-8 py-3 rounded flex my-8 mx-auto'>
                 Checkout
