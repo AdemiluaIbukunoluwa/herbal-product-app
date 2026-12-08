@@ -1,12 +1,18 @@
 import { useState } from 'react';
 import ProductImage from './ProductImage';
 import QuantityWidget from './quantityWidget';
+import { updateCartItem } from '../api/cart';
 
-const CartItem = ({ name, image, price, quantity: initialQuantity }) => {
+const CartItem = ({ cartItemid, name, image, price, quantity: initialQuantity }) => {
     const [quantity, setQuantity] = useState(initialQuantity);
 
     const updateQuantity = (change) => {
-        setQuantity((current) => Math.max(1, current + change));
+        const previous = quantity;
+        const next = Math.max(1, previous + change);
+        if (next === previous) return;
+
+        setQuantity(next);
+        updateCartItem(cartItemid, next).catch(() => setQuantity(previous));
     };
     return (
         <div className="cart-item">

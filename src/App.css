@@ -317,12 +317,19 @@
   display: flex;
   align-items: center;
   gap: clamp(1rem, 3vw, 1.75rem);
-  width: 100%;
+  width: 70%;
+  margin: 0 auto;
   padding: 1rem;
   background: #fffefa;
   border: 1px solid #e9e6d9;
   border-radius: 1.1rem;
   box-shadow: 0 0.5rem 1.5rem rgb(44 62 39 / 4%);
+}
+
+@media (max-width: 768px) {
+  .cart-item {
+    width: 90%;
+  }
 }
 
 .cart-item-image {

@@ -1,4 +1,5 @@
 import QuantityWidget from '../components/quantityWidget';
+import { addToCart } from '../api/cart';
 import ProductImage from '../components/ProductImage';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
@@ -36,8 +37,16 @@ const ProductPage = () => {
     }, [name, linkedProduct]);
 
 
-    const addToCart = () => {
-        console.log('Adding to cart:', { product, quantity });
+    const addToCartHandler = () => {
+        const reqBody = {
+            itemId: product._id,
+            itemType: "Product",
+            quantity: quantity
+        }
+        addToCart(reqBody)
+            .then(() => setMessage('Item added to cart successfully.'))
+            .catch((error) =>{ console.error('Error adding to cart:', error); setCartError('Failed to add item to cart.'); });
+
     };
 
     const updateQuantity = (change) => {
@@ -100,7 +109,7 @@ const ProductPage = () => {
                                 onIncrease={() => updateQuantity(1)}
                                 onDecrease={() => updateQuantity(-1)}
                             />
-                            <button className="cart-button" type="button" onClick={addToCart}>
+                            <button className="cart-button" type="button" onClick={addToCartHandler}>
                                 Add to Cart
                             </button>
                         </div>

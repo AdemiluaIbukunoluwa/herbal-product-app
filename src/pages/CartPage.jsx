@@ -8,16 +8,13 @@ const CartPage = () => {
         getCart().then(res => setCart(res.data));
     }, []);
 
-    useEffect(() => {
-        console.log("cart", cart);
-    }, [cart]);
     return (
         <div>
-            <h1>Cart Page</h1>
+            <h1 className='text-center text-4xl my-6'>Cart Page</h1>
             <ul>
-                {cart.map(({item: {id, name, image, price}, type, quantity}) => (
-                    <li key={id}>
-                        <CartItem id={id} name={name} image={image} price={price} quantity={quantity} />
+                {cart.map(({_id, item, quantity}) => (
+                    <li key={_id}>
+                        <CartItem cartItemid={_id} name={item.name} image={item.image} price={item.price} quantity={quantity} />
                         {/* <button onClick={() => {
                             removeFromCart(item.id).then(() => {
                                 setCart(prev => prev.filter(i => i.id !== item.id));
@@ -26,6 +23,9 @@ const CartPage = () => {
                     </li>
                 ))}
             </ul>
+            <button className='bg-[#c26c35] text-white text-xl px-8 py-3 rounded flex my-8 mx-auto'>
+                Checkout
+            </button>
         </div>
     );
 };
