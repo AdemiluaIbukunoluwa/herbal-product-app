@@ -1,8 +1,11 @@
 import { getBuilderSteps } from "../api/products";
 import { getIngredients } from "../api/ingredients";
+import { addToCart } from "../api/cart";
 import { useState, useEffect } from "react";
+import { toast } from "react-toastify";
 import IngredientButton from "../components/ingredientButton";
-import { calculatePrice } from "../api/customProduct";
+import { calculatePrice, createCustomProduct } from "../api/customProduct";
+import { useNavigate } from "react-router-dom";
 
 const ProductBuilder = () => {
   const [builderSteps, setBuilderSteps] = useState([]);
@@ -100,6 +103,29 @@ useEffect(() => {
   }
   }, [bases, actives, scents, selectedProductSize, selectedProductType]);
 
+  const addCustomProductToCart = async () => {
+    if (!selectedProductType || !selectedProductSize) {
+      toast.error("Select a product type and size first.");
+      return;
+    }
+    try {
+      const customProduct = await createCustomProduct({
+        name: `${selectedProductType.charAt(0).toUpperCase() + selectedProductType.slice(1)} ${selectedProductSize}ml${selectedObjects.length ? ` with ${selectedObjects.map((ing) => ing.name).join(", ")}` : ""}`,
+        type: selectedProductType,
+        size: selectedProductSize,
+        ingredients: selectedObjects.map((ing) => ing._id),
+        price: Number(String(price).replace(/[^0-9.]/g, "")),
+      });
+      await addToCart({ itemType: "CustomProduct", itemId: customProduct._id, quantity: 1 });
+      toast.success("Custom product added to cart.");
+      const navigate = useNavigate();
+      navigate("/cart");
+    } catch (error) {
+      console.error("Error adding custom product to cart:", error);
+      toast.error("Failed to add custom product to cart.");
+    }
+  };
+
   return (
     <main className="product-builder-page">
       <h1 className="text-4xl font-bold text-center my-8">Build Your Own Product</h1>
@@ -192,6 +218,7 @@ useEffect(() => {
                       .map((ing) => (
                         <IngredientButton
                           key={ing._id}
+                          id={ing._id}
                           step={step}
                           name={ing.name}
                           info={ing}
@@ -205,7 +232,7 @@ useEffect(() => {
                 </div>
               ))}
               
-              <button className="product-add-button flex m-auto rounded-md w-1/5 py-3 justify-center mx-auto mt-3 mb-10 cursor-pointer">Add to Cart</button>
+              <button type="button" onClick={addCustomProductToCart} className="product-add-button flex m-auto rounded-md w-1/5 py-3 justify-center mx-auto mt-3 mb-10 cursor-pointer">Add to Cart</button>
             </div>
           )
         }

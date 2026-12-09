@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { productImage } from '../utils/productImage';
+import ProductImage from './ProductImage';
 
-const ProductItem = ({ product }) => {
+const ProductItem = ({ product}) => {
 
     const { id, name, description, price, type } = product;
     return (
@@ -10,10 +10,7 @@ const ProductItem = ({ product }) => {
         key = {{id}}
         id={id}
         >
-            <div className="product-image-wrap">
-                <img src={productImage} alt={name} className="product-image" />
-                <span className="product-type">{type}</span>
-            </div>
+            <ProductImage name={name} type={type} />
             <div className="product-details">
                 <h3>{name}</h3>
                 <p className="product-description">{description}</p>

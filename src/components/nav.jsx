@@ -2,10 +2,8 @@ import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import CartLogo from '../assets/cartLogo';
 
-// show sign in button on the right if user is not logged in else show user profile button
 const Navigation = () => {
 
-    // re-render on route changes so the user is re-read after login/logout
     useLocation();
     const user = JSON.parse(localStorage.getItem('user'));
     const [menuOpen, setMenuOpen] = useState(false);

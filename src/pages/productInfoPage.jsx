@@ -1,9 +1,10 @@
-import CartLogo from '../assets/cartLogo';
 import QuantityWidget from '../components/quantityWidget';
+import { addToCart } from '../api/cart';
+import ProductImage from '../components/ProductImage';
 import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { getProducts } from '../api/products';
-import { productImage } from '../utils/productImage';
 
 const ProductPage = () => {
     const { name } = useParams();
@@ -13,12 +14,8 @@ const ProductPage = () => {
     const linkedProduct = state?.product?.name === name ? state.product : null;
     const [lookup, setLookup] = useState(null);
     const [quantity, setQuantity] = useState(1);
-    const [message, setMessage] = useState('');
-    const [cartError, setCartError] = useState('');
     const result = lookup?.name === name ? lookup : null;
     const product = linkedProduct || result?.product;
-
-    const {description, price, type, ingredients, tags } = product;
 
     useEffect(() => {
         if (linkedProduct) return;
@@ -38,14 +35,21 @@ const ProductPage = () => {
         return () => { active = false; };
     }, [name, linkedProduct]);
 
-    const changeQuantity = (change) => {
-        setQuantity((current) => Math.max(1, current + change));
-        setMessage('');
-        setCartError('');
+
+    const addToCartHandler = () => {
+        const reqBody = {
+            itemId: product._id,
+            itemType: "Product",
+            quantity: quantity
+        }
+        addToCart(reqBody)
+            .then(() => toast.success('Item added to cart successfully.'))
+            .catch((error) => { console.error('Error adding to cart:', error); toast.error('Failed to add item to cart.'); });
+
     };
 
-    const addToCart = () => {
-        console.log('Adding to cart:', { product, quantity });
+    const updateQuantity = (change) => {
+        setQuantity((current) => Math.max(1, current + change));
     };
 
     if (!product) {
@@ -60,15 +64,13 @@ const ProductPage = () => {
         );
     }
 
+    const {description, price, type, ingredients, tags } = product;
     
     return (
         <main className="product-page">
             <Link className="back-link" to="/">← Back to shop</Link>
             <div className="product-page-layout">
-                <div className="product-page-image-wrap">
-                    <img className="product-page-image" src={productImage} alt={name} />
-                    {type && <span className="product-type">{type}</span>}
-                </div>
+                <ProductImage name={name} type={type} variant="detail" />
                 <section className="product-page-info">
                     <h1 className="product-page-title">{name}</h1>
                     <p className="product-page-price">${price}</p>
@@ -101,17 +103,13 @@ const ProductPage = () => {
                         <div className="purchase-controls">
                             <QuantityWidget
                                 quantity={quantity}
-                                onIncrease={() => changeQuantity(1)}
-                                onDecrease={() => changeQuantity(-1)}
+                                onIncrease={() => updateQuantity(1)}
+                                onDecrease={() => updateQuantity(-1)}
                             />
-                            <button className="cart-button" type="button" onClick={addToCart}>
+                            <button className="cart-button" type="button" onClick={addToCartHandler}>
                                 Add to Cart
                             </button>
                         </div>
-                        <p className="cart-feedback" role={cartError ? 'alert' : 'status'}>
-                            {cartError || message}
-                        </p>
-        
                     </div>
                 </section>
             </div>

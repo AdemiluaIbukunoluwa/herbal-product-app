@@ -3,6 +3,7 @@ import {deleteUser} from '../api/user';
 import { useState } from 'react';
 import PopUp from '../components/PopUp';
 import '../styles/profile.css';
+import Orders from './Orders';
 
 const Profile = () => { 
     const [showPopup, setShowPopup] = useState(false);
@@ -36,6 +37,7 @@ const Profile = () => {
             <p className="font-bold text-lg">Previous Orders</p>
             <div className="text-gray-400 ">
                 Your previous orders will be displayed here.
+                <Orders /> 
             </div>
             <div className="profile-buttons"    >
             <button onClick={logOutHandler} className="px-4 py-3 bg-[#bd713a]  w-1/4 rounded-lg">Logout</button>
