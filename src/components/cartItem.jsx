@@ -1,12 +1,28 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
+import { Link } from 'react-router-dom';
 import ProductImage from './ProductImage';
 import QuantityWidget from './quantityWidget';
 import { removeFromCart, updateCartItem } from '../api/cart';
+import { getIngredientInfo } from '../api/ingredients';
 import Popup from './Popup';
 
-const CartItem = ({ cartItemid, name, image, price, quantity: initialQuantity, onRemoved }) => {
+const CartItem = ({ cartItemid, itemType, name, image, price, size, ingredients, quantity: initialQuantity, onRemoved }) => {
     const [quantity, setQuantity] = useState(initialQuantity);
+    const [ingredientNames, setIngredientNames] = useState([]);
+    const isCustom = itemType === 'CustomProduct';
+
+    useEffect(() => {
+        if (!isCustom || !ingredients?.length) return;
+        Promise.all(
+            ingredients.map(i => (typeof i === 'string' ? getIngredientInfo(i).then(info => info.name) : i?.name))
+        )
+            .then(names => {
+                console.log(names); 
+                setIngredientNames(names.filter(Boolean))
+            })
+            .catch(() => setIngredientNames([]));
+    }, [isCustom, ingredients]);
 
     const updateQuantity = (change) => {
         const previous = quantity;
@@ -31,7 +47,21 @@ const CartItem = ({ cartItemid, name, image, price, quantity: initialQuantity, o
                 <ProductImage name={name} image={image} />
             </div>
             <div className="cart-item-details">
-                <h3 className="cart-item-name">{name}</h3>
+                {isCustom ? (
+                    <h3 className="cart-item-name">{name}</h3>
+                ) : (
+                    <Link to={`/product/${encodeURIComponent(name)}`}>
+                        <h3 className="cart-item-name">{name}</h3>
+                    </Link>
+                )}
+                {isCustom && size && <p className="cart-item-size">Size: {size}ml</p>}
+                {
+                    console.log(ingredientNames)
+                }
+                {
+                isCustom && ingredientNames.length > 0 && (
+                    <p className="cart-item-ingredients">Ingredients: {ingredientNames.join(', ')}</p>
+                )}
                 <p className="cart-item-price">${price}</p>
                 <div className="cart-item-quantity">
                     <QuantityWidget
