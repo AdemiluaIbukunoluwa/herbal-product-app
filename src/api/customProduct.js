@@ -10,3 +10,8 @@ export const calculatePrice = async (payload) => {
         throw error;
     }
 };
+
+export const createCustomProduct = async (payload) => {
+    const response = await axiosInstance.post(`/custom/create`, payload);
+    return response.data;
+};
