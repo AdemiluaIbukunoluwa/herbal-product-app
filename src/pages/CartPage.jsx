@@ -29,6 +29,9 @@ const CartPage = () => {
                     />
                 ) : <li className='text-center'>Your cart is empty</li>}
             </ul>
+            <div>
+                <p className='text-center text-2xl my-4'>Total: ${cart.reduce((total, {item, quantity}) => total + (item?.price || 0) * quantity, 0).toFixed(2)}</p>
+            </div>
             <button
                 className='bg-[#c26c35] text-white text-xl px-8 py-3 rounded flex my-8 mx-auto'
                 onClick={() => navigate('/checkout')}

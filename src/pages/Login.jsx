@@ -10,8 +10,10 @@ const Login = () => {
     const location = useLocation();
 
 
-    if (localStorage.getItem('user')) {
-        return <Navigate to="/" replace />;
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+        const destination = JSON.parse(storedUser).role === 'admin' ? '/admin/portal' : '/';
+        return <Navigate to={destination} replace />;
     }
 
     const loginHandler = async (e) => {
@@ -23,7 +25,10 @@ const Login = () => {
             setEmail('');
             setPassword('');    
             const from = location.state?.from;
-            navigate(from ? `${from.pathname}${from.search}${from.hash}` : '/');
+            const destination = data.user.role === 'admin'
+                ? '/admin/portal'
+                : from ? `${from.pathname}${from.search}${from.hash}` : '/';
+            navigate(destination, { replace: true });
         } catch (error) {
             console.error("Login failed:", error);
             setErrorMessage("Login failed. Please check your credentials.");

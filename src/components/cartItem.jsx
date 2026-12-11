@@ -6,6 +6,7 @@ import QuantityWidget from './quantityWidget';
 import { removeFromCart, updateCartItem } from '../api/cart';
 import { getIngredientInfo } from '../api/ingredients';
 import Popup from './Popup';
+import formatPrice from '../utils/formatPrice';
 
 const CartItem = ({ cartItemid, itemType, name, image, price, size, ingredients, quantity: initialQuantity, onRemoved }) => {
     const [quantity, setQuantity] = useState(initialQuantity);
@@ -62,7 +63,7 @@ const CartItem = ({ cartItemid, itemType, name, image, price, size, ingredients,
                 isCustom && ingredientNames.length > 0 && (
                     <p className="cart-item-ingredients">Ingredients: {ingredientNames.join(', ')}</p>
                 )}
-                <p className="cart-item-price">${price}</p>
+                <p className="cart-item-price">${formatPrice(price)}</p>
                 <div className="cart-item-quantity">
                     <QuantityWidget
                         quantity={quantity}

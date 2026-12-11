@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { getProducts } from '../api/products';
+import formatPrice from '../utils/formatPrice';
 
 const ProductPage = () => {
     const { name } = useParams();
@@ -65,15 +66,16 @@ const ProductPage = () => {
     }
 
     const {description, price, type, ingredients, tags } = product;
+    const image = product.image || product.imageUrl;
     
     return (
         <main className="product-page">
             <Link className="back-link" to="/">← Back to shop</Link>
             <div className="product-page-layout">
-                <ProductImage name={name} type={type} variant="detail" />
+                <ProductImage name={name} type={type} image={image} variant="detail" />
                 <section className="product-page-info">
                     <h1 className="product-page-title">{name}</h1>
-                    <p className="product-page-price">${price}</p>
+                    <p className="product-page-price">${formatPrice(price)}</p>
                     <p className="product-page-description">{description}</p>
                     <div className="product-info">
                         <div>
