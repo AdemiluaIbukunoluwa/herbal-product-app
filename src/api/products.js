@@ -1,17 +1,37 @@
 import axiosInstance from '../utils/axios';
 
-const productAxiosBase = async(Route, error) => {
+const productAxiosBase = async (route, resource) => {
     try {
-        const response = await axiosInstance.get(`/products/${Route}`);
+        const response = await axiosInstance.get(`/products/${route}`);
         return response.data;
     } catch (error) {
-        console.error(`Error fetching ${error}:`, error);
+        console.error(`Error fetching ${resource}:`, error);
         throw error;
     }
 }
 
 export const getProducts = async () => {
     return await productAxiosBase('', 'products');
+};
+
+export const getProductStock = async () => {
+    try {
+        const response = await axiosInstance.get('/products/admin/stock');
+        return response.data;
+    } catch (error) {
+        console.error("Error fetching product stock:", error);
+        throw error;
+    }
+};
+
+export const updateProductStock = async (productId, stock) => {
+    try {
+        const response = await axiosInstance.put(`/products/admin/${productId}/stock`, { stock });
+        return response.data;
+    } catch (error) {
+        console.error("Error updating product stock:", error);
+        throw error;
+    }
 };
 
 export const getProductTypes = async () => {

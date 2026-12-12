@@ -1,7 +1,7 @@
 const ContactSection = () => {
   return (
-    <section className="justify-center text-center p-20 border-t-2 border-white text-white" id="contact">
-      <h2 className="text-5xl mb-4">Contact Us</h2>
+    <section className="justify-center border-t-2 border-white px-5 py-12 text-center text-white sm:px-8 sm:py-16 md:p-20" id="contact">
+      <h2 className="mb-4 text-3xl sm:text-4xl md:text-5xl">Contact Us</h2>
       <p>
         Feel free to reach out to us for any inquiries or support regarding our herbal products.
       </p>

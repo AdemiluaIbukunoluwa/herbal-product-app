@@ -8,6 +8,7 @@ import { calculatePrice, createCustomProduct } from "../api/customProduct";
 import { useNavigate } from "react-router-dom";
 
 const ProductBuilder = () => {
+  const navigate = useNavigate();
   const [builderSteps, setBuilderSteps] = useState([]);
   const productTypes = Object.keys(builderSteps);
   const [selectedProductType, setSelectedProductType] = useState(""); 
@@ -118,7 +119,6 @@ useEffect(() => {
       });
       await addToCart({ itemType: "CustomProduct", itemId: customProduct._id, quantity: 1 });
       toast.success("Custom product added to cart.");
-      const navigate = useNavigate();
       navigate("/cart");
     } catch (error) {
       console.error("Error adding custom product to cart:", error);
@@ -132,7 +132,7 @@ useEffect(() => {
             <p className="product-builder-intro eyebrow text-center">
         Create a custom product tailored to your preferences
       </p>
-      <div id="price" className="text-center text-2xl font-bold mb-8  top-20 right-20 w-max p-3 text-white z-50  fixed">
+      <div id="price" className="builder-price text-center text-xl font-bold p-3 text-white sm:text-2xl">
         Price: {price}
       </div>
       <form>
@@ -232,7 +232,7 @@ useEffect(() => {
                 </div>
               ))}
               
-              <button type="button" onClick={addCustomProductToCart} className="product-add-button flex m-auto rounded-md w-1/5 py-3 justify-center mx-auto mt-3 mb-10 cursor-pointer">Add to Cart</button>
+              <button type="button" onClick={addCustomProductToCart} className="product-add-button mx-auto mb-10 mt-3 flex w-full max-w-sm justify-center rounded-md py-3">Add to Cart</button>
             </div>
           )
         }

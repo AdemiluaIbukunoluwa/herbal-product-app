@@ -12,8 +12,8 @@ const CartPage = () => {
 
     return (
         <div>
-            <h1 className='text-center text-4xl my-6'>Cart Page</h1>
-            <ul>
+            <h1 className='my-6 text-center text-3xl sm:text-4xl'>Cart Page</h1>
+            <ul className="mx-auto max-w-5xl list-none space-y-4 p-0 px-4">
                 {cart.length ? cart.map(({_id, itemType, item, quantity}) => 
                     <CartItem
                         key={_id}
