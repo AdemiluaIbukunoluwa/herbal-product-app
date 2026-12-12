@@ -21,7 +21,7 @@ describe('admin order details', () => {
                 user: 'user-1',
                 items: [],
                 total: 15,
-                status: 'pending',
+                status: 'processing',
                 createdAt: '2026-12-01T10:00:00.000Z',
             }],
         });
@@ -48,25 +48,25 @@ describe('admin order details', () => {
         expect(dialog).toHaveTextContent('Phone: 0871234567');
     });
 
-    it('filters orders by status and defaults to pending', async () => {
+    it('filters orders by status and defaults to processing', async () => {
         const user = userEvent.setup();
         getUserOrders.mockResolvedValueOnce({
             data: [
-                { _id: 'pending-1', user: { name: 'Pending Customer' }, items: [], total: 10, status: 'pending' },
-                { _id: 'processing-1', user: { name: 'Processing Customer' }, items: [], total: 20, status: 'processing' },
+                { _id: 'processing-1', user: { name: 'Processing Customer' }, items: [], total: 10, status: 'processing' },
+                { _id: 'shipped-1', user: { name: 'Shipped Customer' }, items: [], total: 20, status: 'shipped' },
             ],
         });
         render(<UserOrders />);
 
-        expect(await screen.findByText('Pending Customer')).toBeInTheDocument();
+        expect(await screen.findByText('Processing Customer')).toBeInTheDocument();
+        expect(screen.queryByText('Shipped Customer')).not.toBeInTheDocument();
+
+        await user.selectOptions(screen.getByLabelText('Filter by status'), 'shipped');
+        expect(await screen.findByText('Shipped Customer')).toBeInTheDocument();
         expect(screen.queryByText('Processing Customer')).not.toBeInTheDocument();
 
-        await user.selectOptions(screen.getByLabelText('Filter by status'), 'processing');
-        expect(await screen.findByText('Processing Customer')).toBeInTheDocument();
-        expect(screen.queryByText('Pending Customer')).not.toBeInTheDocument();
-
         await user.selectOptions(screen.getByLabelText('Filter by status'), 'all');
-        expect(await screen.findByText('Pending Customer')).toBeInTheDocument();
         expect(await screen.findByText('Processing Customer')).toBeInTheDocument();
+        expect(await screen.findByText('Shipped Customer')).toBeInTheDocument();
     });
 });
