@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getCart, removeFromCart } from '../api/cart';
-import CartItem from '../components/CartItem';
+import CartItem from '../components/cartItem';
 const CartPage = () => {
     const [cart, setCart] = useState([]);
     const navigate = useNavigate();

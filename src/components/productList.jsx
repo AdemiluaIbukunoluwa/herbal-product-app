@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getProducts } from '../api/products';
-import ProductItem from './ProductItem';
+import ProductItem from './productItem';
 import Filter from './Filter';
 
 const ProductList = () => {

@@ -5,7 +5,7 @@ import ProductImage from './ProductImage';
 import QuantityWidget from './quantityWidget';
 import { removeFromCart, updateCartItem } from '../api/cart';
 import { getIngredientInfo } from '../api/ingredients';
-import Popup from './Popup';
+import Popup from './PopUp';
 import formatPrice from '../utils/formatPrice';
 
 const CartItem = ({ cartItemid, itemType, name, image, price, size, ingredients, quantity: initialQuantity, onRemoved }) => {

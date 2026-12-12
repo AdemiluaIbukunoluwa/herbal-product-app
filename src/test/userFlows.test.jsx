@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import CartPage from '../pages/CartPage';
 import ProductBuilder from '../pages/ProductBuilder';
 import ProductPage from '../pages/ProductInfoPage';
-import ProductList from '../components/ProductList';
+import ProductList from '../components/productList';
 import { addToCart, getCart } from '../api/cart';
 import { getIngredientInfo, getIngredients } from '../api/ingredients';
 import { calculatePrice, createCustomProduct } from '../api/customProduct';
