@@ -3,7 +3,7 @@ import { getIngredients } from "../api/ingredients";
 import { addToCart } from "../api/cart";
 import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
-import IngredientButton from "../components/ingredientButton";
+import IngredientButton from "../components/IngredientButton";
 import { calculatePrice, createCustomProduct } from "../api/customProduct";
 import { useNavigate } from "react-router-dom";
 

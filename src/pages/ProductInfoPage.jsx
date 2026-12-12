@@ -6,7 +6,7 @@ import { toast } from 'react-toastify';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { getBuilderSteps, getProducts } from '../api/products';
 import { getIngredients } from '../api/ingredients';
-import IngredientButton from '../components/ingredientButton';
+import IngredientButton from  '../components/IngredientButton';
 import formatPrice from '../utils/formatPrice';
 
 const isIngredientId = (value) => /^[a-f\d]{24}$/i.test(value);
