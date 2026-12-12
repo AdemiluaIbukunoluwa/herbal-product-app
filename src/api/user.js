@@ -22,6 +22,16 @@ export const getCurrentUser = async () => {
     }
 };
 
+export const getUserById = async (id) => {
+    try {
+        const response = await axiosInstance.get(`${AXIOS_BASE}/getuser`, { params: { id } });
+        return response.data.user ?? response.data;
+    } catch (error) {
+        console.error("Error fetching user:", error);
+        throw error;
+    }
+};
+
 export const createUser = async (userData) => {
     try {
         const response = await axiosInstance.post(`${AXIOS_BASE}/signup`, userData);

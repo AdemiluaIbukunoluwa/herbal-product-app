@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getUserOrders, updateOrderStatus } from '../../api/adminOnly';
+import { getUserById } from '../../api/user';
+
 
 const ORDER_STATUSES = ['processing', 'shipped', 'delivered', 'cancelled'];
 
@@ -15,6 +17,11 @@ const getCustomerLabel = (user) => {
     return user.name || user.email || `Customer ID: ${user._id || user.id}`;
 };
 
+const getCustomerAddress = (user) => {
+    if (!user || typeof user === 'string') return 'Address unavailable';
+    return user.delivery_address || user.deliveryAddress || user.address || 'Address unavailable';
+};
+
 const UserOrders = () => {
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -26,8 +33,26 @@ const UserOrders = () => {
         let active = true;
 
         getUserOrders()
-            .then(({ data }) => {
-                if (active) setOrders(data);
+            .then(async ({ data }) => {
+                const customerIds = [...new Set(
+                    data.map(({ user }) => typeof user === 'string' ? user : null).filter(Boolean)
+                )];
+                const customerDetails = await Promise.all(customerIds.map(async (id) => {
+                    try {
+                        return [id, await getUserById(id)];
+                    } catch (error) {
+                        console.error(`Could not load customer ${id}:`, error);
+                        return [id, null];
+                    }
+                }));
+                const usersById = new Map(customerDetails);
+                const ordersWithUsers = data.map((order) => ({
+                    ...order,
+                    user: typeof order.user === 'string'
+                        ? usersById.get(order.user) || order.user
+                        : order.user,
+                }));
+                if (active) setOrders(ordersWithUsers);
             })
             .catch((error) => {
                 if (active) {
@@ -77,6 +102,7 @@ const UserOrders = () => {
                             <tr className="border-y border-gray-300 text-gray-600">
                                 <th className="px-3 py-3 font-medium">Order</th>
                                 <th className="px-3 py-3 font-medium">Customer</th>
+                                <th className="px-3 py-3 font-medium">Delivery address</th>
                                 <th className="px-3 py-3 font-medium">Date</th>
                                 <th className="px-3 py-3 font-medium">Items</th>
                                 <th className="px-3 py-3 font-medium">Total</th>
@@ -88,6 +114,7 @@ const UserOrders = () => {
                                 <tr key={_id} className="border-b border-gray-200 align-top hover:bg-gray-50">
                                     <td className="max-w-40 break-all px-3 py-4 font-medium text-[#385b3d]">{_id}</td>
                                     <td className="px-3 py-4 text-gray-700">{getCustomerLabel(user)}</td>
+                                    <td className="min-w-48 px-3 py-4 text-gray-600">{getCustomerAddress(user)}</td>
                                     <td className="whitespace-nowrap px-3 py-4 text-gray-600">{formatDate(createdAt)}</td>
                                     <td className="min-w-56 px-3 py-4">
                                         <ul className="space-y-1">

@@ -2,16 +2,20 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import StockMgmt from '../pages/Admin/StockMgmt';
-import { getProductStock, updateProductStock } from '../api/products';
+import { getProductStock, getProducts, updateProductStock } from '../api/products';
 
 vi.mock('../api/products', () => ({
     getProductStock: vi.fn(),
+    getProducts: vi.fn(),
     updateProductStock: vi.fn(),
 }));
 
 describe('admin stock controls', () => {
     beforeEach(() => {
         getProductStock.mockResolvedValue([
+            { _id: 'product-1', name: 'Herbal Cream', stock: 4 },
+        ]);
+        getProducts.mockResolvedValue([
             { _id: 'product-1', name: 'Herbal Cream', type: 'cream', stock: 4 },
         ]);
         updateProductStock.mockResolvedValue({ stock: 12 });
@@ -22,6 +26,7 @@ describe('admin stock controls', () => {
         render(<StockMgmt />);
 
         const stockInput = await screen.findByRole('spinbutton', { name: 'Stock for Herbal Cream' });
+        expect(screen.getByText('cream')).toBeInTheDocument();
         await user.clear(stockInput);
         await user.type(stockInput, '12');
         await user.click(screen.getByRole('button', { name: 'Save stock' }));

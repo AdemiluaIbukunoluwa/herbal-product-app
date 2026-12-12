@@ -6,7 +6,7 @@ import { toast } from 'react-toastify';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { getBuilderSteps, getProducts } from '../api/products';
 import { getIngredients } from '../api/ingredients';
-import IngredientButton from  '../components/IngredientButton';
+import IngredientButton from '../components/ingredientButton';
 import formatPrice from '../utils/formatPrice';
 
 const isIngredientId = (value) => /^[a-f\d]{24}$/i.test(value);
@@ -35,8 +35,7 @@ const hasIngredientInfo = (ingredient) => {
 const ProductPage = () => {
     const { name } = useParams();
     const { state } = useLocation();
-    // Check if the product was passed via state and matches the URL parameter  
-    // If not, it will be looked up from the API based on the name parameter
+    // Check if the product was passed through the state and matches the parameter in the URL else check the backnd  
     const linkedProduct = state?.product?.name === name ? state.product : null;
     const [lookup, setLookup] = useState(null);
     const [quantity, setQuantity] = useState(1);

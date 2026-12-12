@@ -1,5 +1,4 @@
 const CartLogo = () => {
-  // add the cart count to the top left of the cart icon
   return (
   <div className="relative inline-flex">
   <svg
