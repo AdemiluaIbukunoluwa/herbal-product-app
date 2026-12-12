@@ -91,7 +91,7 @@ Open **Profile** to view previous orders, sign out, or delete the account. Custo
 Admin access must be provisioned by the backend; public sign-up creates a regular customer account.
 
 1. Sign in with an admin account.
-2. Open `/admin/portal/orders` to view orders and update their status.
+2. Open `/admin/portal/orders` to view orders and update their status. The list shows pending orders by default; use the status filter to view other statuses or all orders.
 3. Open `/admin/portal/stock` to view existing products and edit their stock values.
 4. Save a stock change to send it to the backend.
 

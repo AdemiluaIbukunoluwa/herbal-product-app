@@ -9,7 +9,7 @@ import { getUserById } from '../../api/user';
 
 
 const ORDER_STATUSES = ['processing', 'shipped', 'delivered', 'cancelled'];
-const FILTER_STATUSES = [...ORDER_STATUSES];
+const FILTER_STATUSES = ['pending', ...ORDER_STATUSES];
 
 const formatPrice = (value) =>
     new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(value ?? 0);
@@ -36,7 +36,7 @@ const getCustomerPhone = (user) =>
 
 const UserOrders = () => {
     const [orders, setOrders] = useState([]);
-    const [statusFilter, setStatusFilter] = useState('processing');
+    const [statusFilter, setStatusFilter] = useState('pending');
     const [selectedCustomer, setSelectedCustomer] = useState(null);
     const [loading, setLoading] = useState(true);
     const [errorMessage, setErrorMessage] = useState('');
