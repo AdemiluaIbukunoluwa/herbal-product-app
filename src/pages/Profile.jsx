@@ -36,7 +36,6 @@ const Profile = () => {
             <h2>Welcome, {JSON.parse(localStorage.getItem('user'))?.name}</h2>
             <p className="font-bold text-lg">Previous Orders</p>
             <div className="text-gray-400 ">
-                Your previous orders will be displayed here.
                 <Orders /> 
             </div>
             <div className="profile-buttons"    >

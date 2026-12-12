@@ -1,7 +1,7 @@
 const AboutSection = () => {
   return (
-    <section className="justify-center text-center p-20 mt-20 text-white" id="about">
-      <h2 className="text-5xl mb-4">About Us</h2>
+    <section className="mt-20 justify-center px-5 py-12 text-center text-white sm:px-8 sm:py-16 md:p-20" id="about">
+      <h2 className="mb-4 text-3xl sm:text-4xl md:text-5xl">About Us</h2>
       <p>
         We are dedicated to providing the finest herbal products to enhance your well-being.
       </p>

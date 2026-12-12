@@ -72,7 +72,7 @@ const SignUp = () => {
                         <input type="email" id="email" name="email" autoComplete="email" required value={formData.email} onChange={handleChange} />
                     </div>
                     <div className="login-field">
-                        <label htmlFor="contact">Phone number</label>
+                        <label htmlFor="contact-field">Phone number</label>
                         <input type="tel" id="contact-field" name="contact" autoComplete="tel" pattern="[0-9]{10}" required value={formData.contact} onChange={handleChange} />
                     </div>
                     <div className="login-field">
