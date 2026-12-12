@@ -49,7 +49,6 @@ const Profile = () => {
                     }}
                     onConfirm={confirmDeleteHandler}
                     confirmText="Confirm"
-                    confirmClass="border border-black bg-red-600 px-6 py-2 text-white transition hover:bg-white hover:text-black"
                 />
             )}
             </div>

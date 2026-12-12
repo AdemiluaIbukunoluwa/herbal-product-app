@@ -59,8 +59,10 @@ Ingredient information is available from the information icon when details are p
 ### Create an account and sign in
 
 1. Choose **Sign In**, then **Create an account**.
-2. Enter your name, email, phone number, and password. The sign-up form currently expects a 10-digit phone number.
+2. Enter your name, email, phone number, delivery address, and password. The sign-up form currently expects a 10-digit phone number.
 3. After the account is created, sign in with your email and password.
+
+The sign-up request sends `delivery_address` to the backend; the backend must save this field for it to appear later in admin order details.
 
 Most shopping actions—including the product builder, cart, profile, and checkout—require sign-in.
 

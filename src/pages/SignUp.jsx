@@ -8,6 +8,7 @@ const SignUp = () => {
         name: '',
         email: '',
         contact: '',
+        delivery_address: '',
         password: '',
         confirmPassword: ''
     });
@@ -35,6 +36,7 @@ const SignUp = () => {
             name: formData.name,
             email: formData.email,
             phone: formData.contact,
+            delivery_address: formData.delivery_address,
             password: formData.password
         }; 
         createUser(payload)
@@ -72,6 +74,17 @@ const SignUp = () => {
                     <div className="login-field">
                         <label htmlFor="contact-field">Phone number</label>
                         <input type="tel" id="contact-field" name="contact" autoComplete="tel" pattern="[0-9]{10}" required value={formData.contact} onChange={handleChange} />
+                    </div>
+                    <div className="login-field">
+                        <label htmlFor="delivery_address">Delivery address</label>
+                        <textarea
+                            id="delivery_address"
+                            name="delivery_address"
+                            autoComplete="street-address"
+                            required
+                            value={formData.delivery_address}
+                            onChange={handleChange}
+                        />
                     </div>
                     <div className="login-field">
                         <label htmlFor="password">Password</label>

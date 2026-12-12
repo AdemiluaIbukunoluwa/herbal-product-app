@@ -5,11 +5,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import CartPage from '../pages/CartPage';
 import ProductBuilder from '../pages/ProductBuilder';
 import ProductPage from '../pages/ProductInfoPage';
+import SignUp from '../pages/SignUp';
 import ProductList from '../components/productList';
 import { addToCart, getCart } from '../api/cart';
 import { getIngredientInfo, getIngredients } from '../api/ingredients';
 import { calculatePrice, createCustomProduct } from '../api/customProduct';
 import { getBuilderSteps, getProducts } from '../api/products';
+import { createUser } from '../api/user';
 
 vi.mock('../api/cart', () => ({
     addToCart: vi.fn(),
@@ -29,6 +31,9 @@ vi.mock('../api/ingredients', () => ({
 vi.mock('../api/products', () => ({
     getBuilderSteps: vi.fn(),
     getProducts: vi.fn(),
+}));
+vi.mock('../api/user', () => ({
+    createUser: vi.fn(),
 }));
 
 const renderProductPage = (product) =>
@@ -66,7 +71,35 @@ describe('customer flows', () => {
         });
         calculatePrice.mockResolvedValue(12.5);
         createCustomProduct.mockResolvedValue({ _id: 'custom-1' });
+        createUser.mockResolvedValue({});
         addToCart.mockResolvedValue({});
+    });
+
+    it('includes the delivery address when creating an account', async () => {
+        const user = userEvent.setup();
+        render(
+            <MemoryRouter>
+                <SignUp />
+            </MemoryRouter>
+        );
+
+        await user.type(screen.getByLabelText('Name'), 'Avery Customer');
+        await user.type(screen.getByLabelText('Email'), 'avery@example.com');
+        await user.type(screen.getByLabelText('Phone number'), '0871234567');
+        await user.type(screen.getByLabelText('Delivery address'), '123 Green Street, Dublin');
+        await user.type(screen.getByLabelText('Password'), 'securepass');
+        await user.type(screen.getByLabelText('Confirm password'), 'securepass');
+        await user.click(screen.getByRole('button', { name: 'Create account' }));
+
+        await waitFor(() => {
+            expect(createUser).toHaveBeenCalledWith({
+                name: 'Avery Customer',
+                email: 'avery@example.com',
+                phone: '0871234567',
+                delivery_address: '123 Green Street, Dublin',
+                password: 'securepass',
+            });
+        });
     });
 
     it('loads products in the catalogue', async () => {

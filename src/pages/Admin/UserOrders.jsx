@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react';
+import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
 import { getUserOrders, updateOrderStatus } from '../../api/adminOnly';
 import { getUserById } from '../../api/user';
 
 
 const ORDER_STATUSES = ['processing', 'shipped', 'delivered', 'cancelled'];
+const FILTER_STATUSES = [...ORDER_STATUSES];
 
 const formatPrice = (value) =>
     new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(value ?? 0);
@@ -22,8 +28,16 @@ const getCustomerAddress = (user) => {
     return user.delivery_address || user.deliveryAddress || user.address || 'Address unavailable';
 };
 
+const getCustomerName = (user) =>
+    user && typeof user === 'object' ? user.name || 'Name unavailable' : 'Name unavailable';
+
+const getCustomerPhone = (user) =>
+    user && typeof user === 'object' ? user.phone || 'Phone unavailable' : 'Phone unavailable';
+
 const UserOrders = () => {
     const [orders, setOrders] = useState([]);
+    const [statusFilter, setStatusFilter] = useState('processing');
+    const [selectedCustomer, setSelectedCustomer] = useState(null);
     const [loading, setLoading] = useState(true);
     const [errorMessage, setErrorMessage] = useState('');
     const [updatingOrderId, setUpdatingOrderId] = useState(null);
@@ -89,20 +103,39 @@ const UserOrders = () => {
         }
     };
 
+    const filteredOrders = orders.filter((order) =>
+        statusFilter === 'all' || order.status === statusFilter
+    );
+
     if (loading) return <p role="status" className="py-4 text-gray-600">Loading orders...</p>;
     if (errorMessage) return <p role="alert" className="py-4 text-red-700">{errorMessage}</p>;
 
     return (
         <section>
-            <h2 className="mb-4 text-xl font-semibold text-[#385b3d]">All Orders</h2>
-            {orders.length ? (
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-xl font-semibold text-[#385b3d]">Orders</h2>
+                <label className="flex items-center gap-2 text-sm text-gray-700" htmlFor="order-status-filter">
+                    Filter by status
+                    <select
+                        id="order-status-filter"
+                        className="rounded border border-gray-300 bg-white px-2 py-1 capitalize text-gray-800"
+                        value={statusFilter}
+                        onChange={(event) => setStatusFilter(event.target.value)}
+                    >
+                        <option value="all">All statuses</option>
+                        {FILTER_STATUSES.map((status) => (
+                            <option key={status} value={status}>{status}</option>
+                        ))}
+                    </select>
+                </label>
+            </div>
+            {filteredOrders.length ? (
                 <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
                         <thead>
                             <tr className="border-y border-gray-300 text-gray-600">
                                 <th className="px-3 py-3 font-medium">Order</th>
                                 <th className="px-3 py-3 font-medium">Customer</th>
-                                <th className="px-3 py-3 font-medium">Delivery address</th>
                                 <th className="px-3 py-3 font-medium">Date</th>
                                 <th className="px-3 py-3 font-medium">Items</th>
                                 <th className="px-3 py-3 font-medium">Total</th>
@@ -110,11 +143,20 @@ const UserOrders = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {orders.map(({ _id, user, items = [], total, status, createdAt }) => (
+                            {filteredOrders.map(({ _id, user, items = [], total, status, createdAt }) => (
                                 <tr key={_id} className="border-b border-gray-200 align-top hover:bg-gray-50">
                                     <td className="max-w-40 break-all px-3 py-4 font-medium text-[#385b3d]">{_id}</td>
-                                    <td className="px-3 py-4 text-gray-700">{getCustomerLabel(user)}</td>
-                                    <td className="min-w-48 px-3 py-4 text-gray-600">{getCustomerAddress(user)}</td>
+                                    <td className="px-3 py-4 text-gray-700">
+                                        <p>{getCustomerLabel(user)}</p>
+                                        <button
+                                            type="button"
+                                            className="mt-1 text-left text-sm font-medium text-[#385b3d] underline"
+                                            aria-label={`View customer info for ${getCustomerLabel(user)}`}
+                                            onClick={() => setSelectedCustomer(user)}
+                                        >
+                                            View customer info
+                                        </button>
+                                    </td>
                                     <td className="whitespace-nowrap px-3 py-4 text-gray-600">{formatDate(createdAt)}</td>
                                     <td className="min-w-56 px-3 py-4">
                                         <ul className="space-y-1">
@@ -151,8 +193,23 @@ const UserOrders = () => {
                     </table>
                 </div>
             ) : (
-                <p className="border-y border-gray-200 py-4 text-gray-600">There are no orders to display.</p>
+                <p className="border-y border-gray-200 py-4 text-gray-600">
+                    {orders.length
+                        ? `There are no ${statusFilter} orders.`
+                        : 'There are no orders to display.'}
+                </p>
             )}
+            <Dialog open={selectedCustomer !== null} onClose={() => setSelectedCustomer(null)}>
+                <DialogTitle id="customer-info-title">Customer information</DialogTitle>
+                <DialogContent dividers>
+                    <p><strong>Name:</strong> {getCustomerName(selectedCustomer)}</p>
+                    <p><strong>Address:</strong> {getCustomerAddress(selectedCustomer)}</p>
+                    <p><strong>Phone:</strong> {getCustomerPhone(selectedCustomer)}</p>
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={() => setSelectedCustomer(null)}>Close</Button>
+                </DialogActions>
+            </Dialog>
         </section>
     );
 };
