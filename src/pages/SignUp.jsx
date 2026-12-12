@@ -24,21 +24,19 @@ const SignUp = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        // validate password and confirm password
+        // validate and confirm password
         if (formData.password !== formData.confirmPassword) {
             setError('Passwords do not match');
             return;
         }
         setError('');
         setMessage('Account created successfully');
-        // build the request payload
         const payload = {
             name: formData.name,
             email: formData.email,
             phone: formData.contact,
             password: formData.password
         }; 
-        // proceed with form submission logic here
         createUser(payload)
             .then((response) => {
                 console.log('User created successfully:', response);

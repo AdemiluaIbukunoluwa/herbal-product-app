@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { getProductStock, updateProductStock } from '../../api/products';
+import { getProductStock, getProducts, updateProductStock } from '../../api/products';
 
 const getProductId = (product) => product._id || product.id;
+const getProductType = (product) =>
+    product.type || product.productType || product.product_type || product.category;
 
 const StockMgmt = () => {
     const [products, setProducts] = useState([]);
@@ -15,25 +17,48 @@ const StockMgmt = () => {
     useEffect(() => {
         let active = true;
 
-        getProductStock()
-            .then((data) => {
+        const loadStock = async () => {
+            try {
+                const stockProducts = await getProductStock();
+                let products = stockProducts;
+
+                if (stockProducts.some((product) => !getProductType(product))) {
+                    try {
+                        const productDetails = await getProducts();
+                        const detailsById = new Map(
+                            productDetails.map((product) => [String(getProductId(product)), product])
+                        );
+                        products = stockProducts.map((product) => {
+                            const details = detailsById.get(String(getProductId(product)));
+                            return {
+                                ...details,
+                                ...product,
+                                type: getProductType(product) || getProductType(details || {}),
+                            };
+                        });
+                    } catch (error) {
+                        console.error('Could not load product types:', error);
+                    }
+                }
+
                 if (!active) return;
-                setProducts(data);
+                setProducts(products);
                 setStockValues(
-                    Object.fromEntries(data.map((product) => [
+                    Object.fromEntries(products.map((product) => [
                         String(getProductId(product)),
                         product.stock ?? '',
                     ]))
                 );
-            })
-            .catch((error) => {
+            } catch (error) {
                 if (active) {
                     setLoadError(error.response?.data?.message || 'Unable to load products. Please try again.');
                 }
-            })
-            .finally(() => {
+            } finally {
                 if (active) setLoading(false);
-            });
+            }
+        };
+
+        loadStock();
 
         return () => {
             active = false;
@@ -80,7 +105,6 @@ const StockMgmt = () => {
 
     return (
         <section>
-            <h2 className="mb-4 text-xl font-semibold text-[#385b3d]">Product Stock</h2>
             {products.length ? (
                 <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
